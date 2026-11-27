@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KPC Client Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: one narrow column for a phone. Black brand bar, white cards, orange for the one action. */
+  --ink:#0e0e0e; --paper:#ffffff; --wash:#f5f3f1; --line:#e3ded9; --muted:#6b645e;
+  --accent:#f26a1b; --accent-wash:#fdeee4; --crit:#b3261e; --good:#1e7a46;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wash);color:var(--ink);font:400 16px/1.45 var(--body)}
+h1,h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0;text-wrap:balance}
+h1{font-size:28px} h2{font-size:20px}
+.top{background:var(--ink);color:#fff;padding:14px 16px;border-bottom:4px solid var(--accent)}
+.top b{font:700 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;display:block}
+.top span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+main{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+label.f small{font-weight:400;color:var(--muted)}
+input,select,textarea,button{font:inherit;color:inherit}
+input[type=number],input[type=text],select,textarea{border:1px solid #bdb6af;border-radius:8px;padding:12px;background:#fff;width:100%;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:0;background:var(--accent);color:#0e0e0e;border-radius:8px;padding:14px;font:700 19px var(--display);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;width:100%}
+.btn[disabled]{opacity:.6;cursor:default}
+.slider{display:flex;gap:12px;align-items:center}
+.slider input{flex:1;height:32px;accent-color:var(--accent)}
+.slider output{font:600 22px var(--body);min-width:2ch;text-align:right}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:400}
+.err{border-left:4px solid var(--crit);background:#fdecea;padding:10px 12px;border-radius:0 6px 6px 0}
+.note{border-left:4px solid var(--accent);background:var(--accent-wash);padding:10px 12px;border-radius:0 6px 6px 0}
+ul{margin:0;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.n,th.n{text-align:right}
+.muted{color:var(--muted);font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days label{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:600}
+.days input{width:20px;height:20px;accent-color:var(--accent)}
+input[type=date],input[type=email]{border:1px solid #bdb6af;border-radius:8px;padding:12px;background:#fff;width:100%;font-size:16px}
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;overflow-x:auto}
+.nav button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px;font:600 14px var(--display);letter-spacing:.02em!important;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);cursor:pointer}
+.nav button:hover{color:var(--ink)}
+.nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
+h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;margin:0;font-size:17px}
+.ok{border-left:4px solid var(--good);background:#e9f5ee;padding:10px 12px;border-radius:0 6px 6px 0}
+.msg{white-space:pre-line;margin:0}
+.seg{display:flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{flex:1;padding:10px;border:0;background:#fff;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.meal{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px}
+.tile .l{font-size:12px;color:var(--muted);font-weight:600}
+.tile .v{font:600 24px/1.15 var(--body);font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--muted)}
+.chart{border-top:1px solid var(--line);padding-top:10px}
+.chart:first-child{border-top:0;padding-top:0}
+.chart h3{font-size:15px}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:11px var(--body);fill:var(--muted)}
+.chart text.end{fill:var(--ink);font-weight:600}
+.empty{color:var(--muted);font-size:14px;margin:4px 0 8px}
+.tip{position:fixed;z-index:9;background:var(--ink);color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;pointer-events:none;white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.pin{letter-spacing:.5em;text-align:center;font-size:26px!important;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><b>Kelly Performance Club</b><span>Built to Perform</span></header>
+<nav class="nav" id="nav" aria-label="Portal sections" hidden></nav>
+<main id="app"></main>
+<div id="tip" class="tip" hidden></div>
+<script>
+"use strict";
+const qs=new URLSearchParams(location.search),ID=qs.get('c')||'',DEP=qs.get('s')||'';
+const API=`https://script.google.com/macros/s/${encodeURIComponent(DEP)}/exec`;
+const app=document.getElementById('app'),nav=document.getElementById('nav'),tipEl=document.getElementById('tip');
+const el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>parseD(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const fmtS=s=>parseD(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const num=n=>Number(n).toLocaleString('en-US');
+const has=v=>v!==''&&v!=null&&!isNaN(Number(v));
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function fridays(){const t=new Date(),x=new Date(t.getFullYear(),t.getMonth(),t.getDate()),last=new Date(x),next=new Date(x);
+  last.setDate(x.getDate()-((x.getDay()-5+7)%7));next.setDate(last.getDate()+7);
+  /* Friday to Monday you report the week that just ended; Tuesday to Thursday you are early for this Friday */
+  const early=x.getDay()>=2&&x.getDay()<=4;return{last:iso(last),next:iso(next),pick:early?iso(next):iso(last)}}
+const store={get(){try{return localStorage.getItem('kpc_pin_'+ID)||''}catch(e){return''}},set(v){try{localStorage.setItem('kpc_pin_'+ID,v)}catch(e){}},clear(){try{localStorage.removeItem('kpc_pin_'+ID)}catch(e){}}};
+async function api(payload){
+  let r;try{r=await fetch(API,{method:'POST',body:JSON.stringify(payload)})}catch(e){throw new Error('Could not connect. Check your signal and try again.')}
+  let j;try{j=await r.json()}catch(e){throw new Error('The service did not answer. Try again in a minute.')}
+  if(!j.ok)throw new Error(j.error||'Something went wrong. Try again.');return j}
+let pin='',C=null,tab='home',planDay='train',ci=null,ciSent=false,it=null,itSent=false,err='';
+const TABS=[['home','Home'],['plan','Plan'],['checkin','Check-in'],['progress','Progress'],['info','My info']];
+
+/* ---------- sign in ---------- */
+function pinScreen(msg){
+  nav.hidden=true;
+  app.innerHTML=`<div class="card"><h1>Your portal</h1><p class="muted">Enter the 4-digit PIN Coach Logan gave you.</p>
+  ${msg?`<div class="err" role="alert">${esc(msg)}</div>`:''}
+  <form id="pinForm"><label class="f" for="pin">PIN<input class="pin" id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" required></label>
+  <p></p><button class="btn" id="pinBtn" type="submit">Open my portal</button></form></div>`;
+  el('pin').focus();
+  el('pinForm').addEventListener('submit',e=>{e.preventDefault();unlock(el('pin').value.trim())});
+}
+async function unlock(p){
+  app.innerHTML=`<div class="card"><p>Loading your portal.</p></div>`;
+  try{const j=await api({action:'client',id:ID,pin:p});pin=p;C=j.client;store.set(p);render()}
+  catch(e){store.clear();pinScreen(e.message)}
+}
+async function refresh(){try{const j=await api({action:'client',id:ID,pin});C=j.client}catch(e){}}
+
+/* ---------- views ---------- */
+function focusFor(w){const f=fridays(),F=C.focus||{};return F[w]||F[f.next]||F[f.last]||null}
+function home(){
+  const f=fridays(),wk=focusFor(f.pick),done=(C.done||[]).includes(f.pick),items=wk?[].concat(wk.habits||[],wk.tasks||[]):[];
+  const goals=[Number(C.stepGoal)>0?num(C.stepGoal)+' steps':'',Number(C.waterGoal)>0?esc(C.waterGoal)+' oz of water':''].filter(Boolean);
+  return`<div class="card"><h1>Hi ${esc(C.name)}</h1><p class="muted">Week ending ${fmt(f.pick)}</p>
+  ${done?`<div class="ok">Your check-in for this week is in.</div>`:`<div class="note">Your weekly check-in is due Friday.</div><button class="btn" type="button" data-act="go" data-id="checkin">Do my check-in</button>`}</div>
+  ${C.intakeDone?'':`<div class="card"><h2>Start here</h2><p>Fill in your intake form so Coach Logan can build your plan.</p><button class="btn" type="button" data-act="go" data-id="info">Open my intake form</button></div>`}
+  ${wk&&wk.message?`<div class="card"><h2>From Coach Logan</h2><p class="msg">${esc(wk.message)}</p></div>`:''}
+  <div class="card"><h2>This week's focus</h2>${items.length?`<ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:`<p class="muted">Coach Logan hasn't set this week's focus yet.</p>`}
+  ${goals.length?`<p class="muted">Daily goals: ${goals.join(', ')}</p>`:''}</div>
+  <p class="muted" style="text-align:center"><button class="linkbtn" type="button" data-act="logout">Sign out on this device</button></p>`;
+}
+function targetsCard(t){
+  const rows=t.method==='portions'
+   ?[['Protein (palms)','palms'],['Carbs (cupped handfuls)','cups'],['Fats (thumbs)','thumbs']].map(([l,k])=>`<tr><th>${l}</th><td class="n">${esc(t.train[k])}</td><td class="n">${esc(t.rest[k])}</td></tr>`).join('')+`<tr><th>Vegetables (fists)</th><td class="n">1 to 2 per meal</td><td class="n">1 to 2 per meal</td></tr>`
+   :[['Calories','kcal',''],['Protein','p',' g'],['Carbs','c',' g'],['Fat','f',' g']].map(([l,k,u])=>`<tr><th>${l}</th><td class="n">${num(t.train[k])}${u}</td><td class="n">${num(t.rest[k])}${u}</td></tr>`).join('');
+  return`<div class="card"><h2>Your daily targets</h2><table><tr><th></th><th class="n">Training day</th><th class="n">Rest day</th></tr>${rows}</table>${t.days?`<p class="muted">Training days: ${esc(t.days)}</p>`:''}</div>`;
+}
+function planV(){
+  const t=C.targets||{},p=C.plan||{},meals=p[planDay]||[];
+  if(!t.train)return`<div class="card"><h2>Your plan</h2><p>Your plan is on the way. Coach Logan sets it up after your intake form.</p></div>`;
+  return targetsCard(t)+`<div class="card"><h2>Meal plan</h2>
+  <div class="seg" role="group" aria-label="Day type"><button type="button" class="${planDay==='train'?'on':''}" aria-pressed="${planDay==='train'}" data-act="day" data-id="train" id="day-train">Training day</button><button type="button" class="${planDay==='rest'?'on':''}" aria-pressed="${planDay==='rest'}" data-act="day" data-id="rest" id="day-rest">Rest day</button></div>
+  ${meals.length?meals.map(m=>`<div class="meal"><h3>${esc(m.name)}</h3>${(m.items||[]).length?`<ul>${m.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:'<p class="muted">No foods set.</p>'}</div>`).join(''):`<p class="muted">Coach Logan hasn't built your meals yet.</p>`}
+  <p class="muted">${t.method==='portions'?'A palm is a protein portion, a cupped handful is carbs, a thumb is fats and a fist is vegetables. ':'Weigh foods cooked unless the name says dry. '}Swap foods within the same group (protein, carbs, fats) when you need to.</p></div>`;
+}
+function checkinV(){
+  const f=fridays();
+  if(ciSent)return`<div class="card"><h1>Check-in received</h1><p>Thanks, ${esc(C.name)}. Coach Logan has your check-in for the week ending ${fmt(ci.weekEnding)}.</p><p class="muted">Need to change something? Send it again and the new one replaces it.</p><button class="btn" type="button" data-act="ciedit">Edit my check-in</button></div>`;
+  const v=ci||(ci={weekEnding:f.pick,adherence:7,sleep:7,energy:7,strength:7,weight:'',steps:'',water:'',deviations:'',notes:''});
+  const done=(C.done||[]).includes(v.weekEnding);
+  const sl=(k,label,lo,hi)=>`<label class="f" for="${k}">${label}<span class="slider"><input type="range" id="${k}" min="1" max="10" step="1" value="${esc(v[k])}"><output id="o-${k}">${esc(v[k])}</output></span><span class="ends"><span>1 ${lo}</span><span>10 ${hi}</span></span></label>`;
+  return`<form id="ci" class="card"><h2>Your week</h2>
+  ${err?`<div class="err" role="alert">${esc(err)}</div>`:''}
+  <label class="f" for="weekEnding">Week ending<select id="weekEnding"><option value="${f.last}"${v.weekEnding===f.last?' selected':''}>${fmt(f.last)}</option><option value="${f.next}"${v.weekEnding===f.next?' selected':''}>${fmt(f.next)}</option></select></label>
+  ${done?`<div class="note">You already checked in for this week. Sending again replaces it.</div>`:''}
+  ${C.trackWeight?`<label class="f" for="weight">Average morning weight this week (lb)<input id="weight" type="number" inputmode="decimal" step="0.1" min="50" max="600" value="${esc(v.weight)}"><small>Leave blank if you did not weigh in.</small></label>`:''}
+  ${sl('adherence','How closely did you follow the plan?','not at all','every meal')}
+  <label class="f" for="deviations">Where did you go off plan?<textarea id="deviations" maxlength="2000" placeholder="Meals out, missed meals, travel, anything that changed">${esc(v.deviations)}</textarea></label>
+  <label class="f" for="steps">Average daily steps<input id="steps" type="number" inputmode="numeric" step="100" min="0" max="100000" value="${esc(v.steps)}"></label>
+  <label class="f" for="water">Average daily water (oz)<input id="water" type="number" inputmode="numeric" step="1" min="0" max="500" value="${esc(v.water)}"></label>
+  ${sl('sleep','Sleep quality','poor','great')}${sl('energy','Energy','drained','full')}${sl('strength','Strength in training','weak','strong')}
+  <label class="f" for="notes">Anything else for Coach Logan?<textarea id="notes" maxlength="2000">${esc(v.notes)}</textarea></label>
+  <button class="btn" id="send" type="submit">Send check-in</button></form>`;
+}
+const readCi=()=>({weekEnding:el('weekEnding').value,weight:C.trackWeight?el('weight').value:'',adherence:el('adherence').value,deviations:el('deviations').value,steps:el('steps').value,water:el('water').value,sleep:el('sleep').value,energy:el('energy').value,strength:el('strength').value,notes:el('notes').value});
+/* ---------- charts ---------- */
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
+const tick=n=>n>=10000?(n/1000)+'K':num(Math.round(n*10)/10);
+function chart(title,unit,pts,o={}){
+  pts=pts.filter(p=>has(p.v)).map(p=>({d:p.d,v:Number(p.v)}));
+  if(!pts.length)return`<div class="chart"><h3>${title}</h3><p class="empty">No data yet</p></div>`;
+  const W=320,H=170,L=38,R=50,T=12,B=24,pw=W-L-R,ph=H-T-B,vals=pts.map(p=>p.v).concat(o.goal?[o.goal]:[]);
+  let lo,hi,ticks=[];
+  if(o.fixed){[lo,hi]=o.fixed;ticks=o.ticks}
+  else{lo=o.zero?0:Math.min(...vals);hi=Math.max(...vals);const st=niceStep(((hi-lo)||Math.max(1,hi*.05))/2);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi===lo)hi=lo+st;for(let v=lo;v<=hi+st/1e6;v+=st)ticks.push(v)}
+  const X=i=>L+(pts.length===1?pw/2:pw*i/(pts.length-1)),Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+  const path=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(''),last=pts[pts.length-1],li=pts.length-1,cw=pw/pts.length;
+  return`<div class="chart"><h3>${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}: latest ${tick(last.v)} ${unit} on ${fmtS(last.d)}">
+  ${ticks.map(v=>`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3ded9" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${tick(v)}</text>`).join('')}
+  ${o.goal?`<line x1="${L}" x2="${L+pw}" y1="${Y(o.goal)}" y2="${Y(o.goal)}" stroke="#6b645e" stroke-width="1"/><text x="${L+pw+6}" y="${Y(o.goal)+4}">Goal</text>`:''}
+  ${pts.length>1?`<path d="${path}L${X(li)},${T+ph}L${X(0)},${T+ph}Z" fill="#f26a1b" opacity=".1"/><path d="${path}" fill="none" stroke="#f26a1b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`:''}
+  <circle cx="${X(li)}" cy="${Y(last.v)}" r="5" fill="#f26a1b" stroke="#fff" stroke-width="2"/>
+  ${o.goal&&Math.abs(Y(o.goal)-Y(last.v))<12?'':`<text class="end" x="${X(li)+9}" y="${Y(last.v)+4}">${tick(last.v)}</text>`}
+  <text x="${L}" y="${H-6}">${fmtS(pts[0].d)}</text>${pts.length>1?`<text x="${L+pw}" y="${H-6}" text-anchor="end">${fmtS(last.d)}</text>`:''}
+  ${pts.map((p,i)=>`<rect x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${ph}" fill="transparent" data-tip="${fmtS(p.d)}: ${num(p.v)} ${unit}"/>`).join('')}</svg></div>`;
+}
+function progress(){
+  const h=(C.history||[]).filter(x=>x&&x.d).sort((a,b)=>a.d<b.d?-1:1);
+  if(!h.length)return`<div class="card"><h2>Your progress</h2><p>Your trends show up here after your first check-in.</p></div>`;
+  const s10={fixed:[0,10],ticks:[0,5,10]},pts=k=>h.map(x=>({d:x.d,v:x[k]}));
+  const a4=h.slice(-4).map(x=>Number(x.a)).filter(n=>n>0),avgA=a4.length?a4.reduce((a,b)=>a+b,0)/a4.length:null,w=h.filter(x=>has(x.w));
+  let tiles=`<div class="tile"><div class="l">Check-ins</div><div class="v">${h.length}</div><div class="s">since ${fmtS(h[0].d)}</div></div>`;
+  if(avgA!==null)tiles+=`<div class="tile"><div class="l">Plan adherence</div><div class="v">${avgA.toFixed(1)} / 10</div><div class="s">average, last ${a4.length} week${a4.length>1?'s':''}</div></div>`;
+  if(C.trackWeight&&w.length>1){const d=Number(w[w.length-1].w)-Number(w[0].w);tiles+=`<div class="tile"><div class="l">Weight change</div><div class="v">${d>0?'+':''}${d.toFixed(1)} lb</div><div class="s">since ${fmtS(w[0].d)}</div></div>`}
+  return`<div class="card"><h2>Your progress</h2><div class="tiles">${tiles}</div></div>
+  <div class="card">${C.trackWeight?chart('Body weight','lb',pts('w')):''}${chart('Plan adherence','/ 10',pts('a'),s10)}${chart('Daily steps','steps',pts('st'),{zero:1,goal:Number(C.stepGoal)||0})}${chart('Daily water','oz',pts('wa'),{zero:1,goal:Number(C.waterGoal)||0})}${chart('Sleep quality','/ 10',pts('sl'),s10)}${chart('Energy','/ 10',pts('en'),s10)}${chart('Strength','/ 10',pts('sg'),s10)}</div>`;
+}
+function info(){
+  if(itSent)return`<div class="card"><h1>Answers received</h1><p>Thanks, ${esc(C.name)}. Coach Logan has your answers.</p><button class="btn" type="button" data-act="itedit">Edit my answers</button></div>`;
+  const P=C.profile||{},h=Number(P.heightIn);
+  const v=it||(it={...P,_ft:has(P.heightIn)&&h>0?String(Math.floor(h/12)):'',_in:has(P.heightIn)&&h>0?String(Math.round((h%12)*2)/2):'',trainDays:Array.isArray(P.trainDays)?P.trainDays:[]});
+  const g=k=>esc(v[k]??'');
+  const t=(k,label,o={})=>`<label class="f" for="${k}">${label}${o.area?`<textarea id="${k}" maxlength="2000" placeholder="${esc(o.ph||'')}">${g(k)}</textarea>`:`<input id="${k}" type="${o.type||'text'}" ${o.attrs||''} maxlength="200" placeholder="${esc(o.ph||'')}" value="${g(k)}">`}${o.hint?`<small>${o.hint}</small>`:''}</label>`;
+  const sel=(k,label,opts,hint)=>`<label class="f" for="${k}">${label}<select id="${k}">${opts.map(([a,b])=>`<option value="${esc(a)}"${String(v[k]??'')===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select>${hint?`<small>${hint}</small>`:''}</label>`;
+  return`<div class="card"><h1>My info</h1><p class="muted">${C.intakeDone?'Update anything that has changed and press Save. Coach Logan gets the new answers.':'This helps Coach Logan build your nutrition plan. It takes about five minutes. Skip anything you are not sure about.'}</p></div>
+  <form id="it" class="card">${err?`<div class="err" role="alert">${esc(err)}</div>`:''}
+  <h2>About you</h2>
+  ${t('dob','Date of birth',{type:'date',attrs:'required'})}
+  ${sel('sex','Sex',[['F','Female'],['M','Male']],'Used only in the equation that estimates your energy needs.')}
+  <div class="row2"><label class="f" for="ft">Height (ft)<input id="ft" type="number" inputmode="numeric" min="3" max="7" step="1" value="${g('_ft')}"></label><label class="f" for="in">Height (in)<input id="in" type="number" inputmode="decimal" min="0" max="11.5" step="0.5" value="${g('_in')}"></label></div>
+  ${t('weightLb','Current body weight (lb)',{type:'number',attrs:`inputmode="decimal" step="0.1" min="70" max="500"${C.intakeDone?'':' required'}`,hint:C.intakeDone?'Leave blank to keep what Coach Logan has.':'Used to set your fueling targets.'})}
+  ${t('bfPct','Body fat % (only if you have had it measured)',{type:'number',attrs:'inputmode="decimal" step="0.5" min="3" max="60"'})}
+  <h2>Training</h2>
+  ${t('sport','Sport or main activity',{ph:'Volleyball, lifting, running'})}
+  <div class="f" style="font-weight:600;font-size:15px">Which days do you usually train?<div class="days">${DAYS.map((d,i)=>`<label for="day${i}">${d}<input type="checkbox" id="day${i}"${v.trainDays[i]?' checked':''}></label>`).join('')}</div></div>
+  ${sel('activity','Outside of training, how active is your day?',[['','Pick one'],['Mostly sitting','Mostly sitting (desk, classes)'],['On my feet some of the day','On my feet some of the day'],['On my feet most of the day','On my feet most of the day'],['Physical job or very active','Physical job or very active']])}
+  <h2>Food</h2>
+  ${t('avoid','Foods you cannot or will not eat',{area:1,ph:'Allergies, intolerances, dislikes'})}
+  ${t('prefs','Foods and meals you like and eat often',{area:1})}
+  ${sel('mealsPref','How many times a day do you like to eat?',[['','Not sure'],['3','3'],['4','4'],['5','5'],['6','6']])}
+  ${t('typicalDay','Walk through a typical day of eating',{area:1,ph:'Breakfast, lunch, dinner, snacks, drinks'})}
+  ${t('cook','How much do you cook, and how much time do you have for it?',{area:1})}
+  ${t('eatOut','How often do you eat out or order in?',{ph:'Twice a week'})}
+  ${t('supplements','Supplements you take',{ph:'Protein powder, creatine, none'})}
+  <h2>Goals</h2>
+  ${t('challenge','What is your biggest challenge with nutrition right now?',{area:1})}
+  ${t('why','What do you want to get out of nutrition coaching?',{area:1})}
+  <h2>If you are under 18</h2>
+  ${t('parentName','Parent or guardian name')}
+  ${t('parentEmail','Parent or guardian email',{type:'email',hint:'They get a copy of your weekly check-ins.'})}
+  <button class="btn" id="send" type="submit">${C.intakeDone?'Save my answers':'Send intake form'}</button></form>`;
+}
+function readIt(){const ft=Number(el('ft').value)||0,inch=Number(el('in').value)||0;
+  const d={heightIn:ft||inch?String(ft*12+inch):'',trainDays:DAYS.map((x,i)=>el('day'+i).checked),_ft:el('ft').value,_in:el('in').value};
+  ['dob','sex','weightLb','bfPct','sport','activity','avoid','prefs','mealsPref','typicalDay','cook','eatOut','supplements','challenge','why','parentName','parentEmail'].forEach(k=>{d[k]=el(k).value.trim()});
+  return d}
+
+/* ---------- wiring ---------- */
+const BIND={
+  checkin(){if(ciSent)return;
+    ['adherence','sleep','energy','strength'].forEach(k=>el(k).addEventListener('input',()=>{el('o-'+k).textContent=el(k).value}));
+    el('ci').addEventListener('input',()=>{ci=readCi()});
+    el('weekEnding').addEventListener('change',()=>{ci=readCi();render()});
+    el('ci').addEventListener('submit',async e=>{e.preventDefault();ci=readCi();el('send').disabled=true;el('send').textContent='Sending';
+      try{await api({action:'checkin',id:ID,pin,data:ci});ciSent=true;err='';await refresh()}catch(x){err=x.message}
+      render();window.scrollTo(0,0)})},
+  info(){if(itSent)return;
+    el('it').addEventListener('input',()=>{it=readIt()});el('it').addEventListener('change',()=>{it=readIt()});
+    el('it').addEventListener('submit',async e=>{e.preventDefault();it=readIt();
+      const b=parseD(it.dob),t0=new Date();let age=t0.getFullYear()-b.getFullYear();if(t0<new Date(t0.getFullYear(),b.getMonth(),b.getDate()))age--;
+      if(age<18&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(it.parentEmail)){err='Add a parent or guardian email at the bottom of the form.';render();window.scrollTo(0,0);return}
+      el('send').disabled=true;el('send').textContent='Sending';const data={...it};delete data._ft;delete data._in;
+      try{await api({action:'intake',id:ID,pin,data});itSent=true;err='';await refresh()}catch(x){err=x.message}
+      render();window.scrollTo(0,0)})}
+};
+function render(){
+  nav.hidden=false;
+  nav.innerHTML=TABS.map(([id,l])=>`<button type="button" class="${tab===id?'on':''}" data-act="go" data-id="${id}" id="nav-${id}"${tab===id?' aria-current="page"':''}>${l}</button>`).join('');
+  app.innerHTML=({home,plan:planV,checkin:checkinV,progress,info})[tab]();
+  if(BIND[tab])BIND[tab]();
+}
+function showTip(e){const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tipEl.hidden=true;return}tipEl.textContent=t.dataset.tip;tipEl.hidden=false;const x=Math.min(e.clientX+12,window.innerWidth-tipEl.offsetWidth-8);tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=(e.clientY-30)+'px'}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(b){const a=b.dataset.act,id=b.dataset.id;
+    if(a==='go'){tab=id;err='';render();window.scrollTo(0,0)}
+    else if(a==='day'){planDay=id;render()}
+    else if(a==='ciedit'){ciSent=false;render()}
+    else if(a==='itedit'){itSent=false;render()}
+    else if(a==='logout'){store.clear();pin='';C=null;ci=null;it=null;pinScreen()}
+    return}
+  showTip(e);
+});
+document.addEventListener('mousemove',showTip);
+if(!ID||!DEP)app.innerHTML=`<div class="card"><h1>Link not complete</h1><p>This link is missing a piece. Ask Coach Logan to send it again.</p></div>`;
+else if(store.get())unlock(store.get());
+else pinScreen();
+</script>
+</body>
+</html>
